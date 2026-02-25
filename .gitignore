@@ -1,0 +1,29 @@
+# Virtual environment (uv)
+.venv/
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Test / coverage output
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Generated output (plots, scan results)
+results/
+
+# OS / editor
+.DS_Store
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# uv lock file is intentionally tracked — do not ignore uv.lock
