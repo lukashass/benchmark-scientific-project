@@ -1,9 +1,9 @@
 # CLAUDE.md — climate-analyzer benchmark project
 
 ## Package management
-- **Always use `uv`** — never `pip` directly
-- Install: `uv sync --extra dev`
-- Run tools: `uv run pytest`, `uv run climate-analyzer`
+- **Always use `poetry`** — never `pip` or `uv` directly
+- Install: `poetry install`
+- Run tools: `poetry run pytest`, `poetry run climate-analyzer`
 
 ## Project purpose
 Benchmark dataset for the open-source review toolkit / ScanCode license scanning pipeline.
@@ -11,9 +11,9 @@ Not intended for production use — designed to exercise ScanCode's full detecti
 
 ## Key commands
 ```bash
-uv sync --extra dev                                          # install
-uv run pytest tests/ -v                                     # run tests (16 tests, all pass)
-uv run climate-analyzer --input data/climate_data.csv --output results/   # CLI end-to-end
+poetry install                                               # install all deps (incl. dev)
+poetry run pytest tests/ -v                                  # run tests (16 tests, all pass)
+poetry run climate-analyzer --input data/climate_data.csv --output results/   # CLI end-to-end
 scancode --license --copyright --json-pp results/scancode_source.json src/ pyproject.toml LICENSE
 scancode --license --copyright --package --json-pp results/scancode_full.json .
 ```
@@ -29,7 +29,7 @@ scancode --license --copyright --package --json-pp results/scancode_full.json .
 ## ScanCode anchors
 - `LICENSE` — verbatim MIT text → `is_license_text: true`
 - Every `.py` file has `# SPDX-License-Identifier: MIT` header
-- `pyproject.toml` has `license = { file = "LICENSE" }` + MIT classifier
+- `pyproject.toml` has `license = "MIT"` + MIT classifier
 
 ## Dependency licenses (for ScanCode verification)
 numpy/pandas/scipy/seaborn → BSD-3-Clause, matplotlib → PSF+BSD, requests → Apache-2.0, pytest → MIT

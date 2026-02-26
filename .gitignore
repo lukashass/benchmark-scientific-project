@@ -26,4 +26,6 @@ results/
 .idea/
 .vscode/
 
-# uv lock file is intentionally tracked — do not ignore uv.lock
+# poetry.lock is intentionally tracked — do not ignore it
+# uv artefacts (not used in this project)
+uv.lock
